@@ -7,21 +7,22 @@
 #include <string>
 #include <stdexcept>
 #include <utility>
+#include <fstream>
 
 //--------------------------------------------------------------------------------
 
-namespace frontend
+namespace nur::frontend
 {
 
 enum class Errors
 {
-    eSuccess         = 0,
-    eNoSrcFileName   = 1,
-    eUndefParamRefer = 2,
-    eNoTrgFileName   = 3,
-    eOpenFileErr     = 4,
-    eReadSrcFileErr  = 5,
-    eInvalidSrcFileSize = 6,
+    kSuccess         = 0,
+    kNoSrcFileName   = 1,
+    kUndefParamRefer = 2,
+    kNoTrgFileName   = 3,
+    kOpenFileErr     = 4,
+    kReadSrcFileErr  = 5,
+    kInvalidSrcFileSize = 6,
 };
 
 //==================================================
@@ -34,21 +35,44 @@ private:
     std::string m_outputFileName;
 
     std::string m_inputData;
-    size_t  m_inputDataSize;
+
+    int m_line;
 
 public:
     
-    Errors parseCommandLine(int argc, char* argv[]);
+    Errors parseTerminalParameters(int argc, char* argv[]);
+    Errors readSourceFile();
 };
 
 //==================================================
 
+enum class TokenType {
+    kEof        = 0,
+    kIdentifier = 1,
+    kNumber     = 2,
+    kAdd        = 3,
+    kSub        = 4,
+    kMul        = 5,
+    kDiv        = 6,
+    kError      = 7,
+    kIf         = 8,
+    kWhile      = 9,
+    kElse       = 10,
+    kAssignment = 11,
+    kEqual      = 12,
+    kGreater    = 13,
+    kLess       = 14,
+    kGtrOrEql   = 15,
+    kLessOrEql  = 16,
+};
+
+//==================================================
+
+struct Token
+{
+
 }
 
-//--------------------------------------------------------------------------------
-
-#define REPORT_ERROR(message)                     \
-    std::cerr << "File: " << __FILE__ << " Line: "  \
-        << __LINE__ << " " << (message) << '\n'
+}
 
 //--------------------------------------------------------------------------------

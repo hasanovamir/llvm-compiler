@@ -1,8 +1,8 @@
-#include "frontend.hpp"
+#include "Frontend.hpp"
 
 //————————————————————————————————————————————————————————————————————————————————
 
-namespace frontend
+namespace nur::frontend
 {
 
 //————————————————————————————————————————————————————————————————————————————————
@@ -14,19 +14,19 @@ Errors ParserCtx::parseTerminalParameters(int argc, char* argv[])
     if (argc < 2)
     {
         REPORT_ERROR("No source file name");
-        return Errors::NoSrcFileName;
+        return Errors::kNoSrcFileName;
     }
 
     if (argc != 2 && (argc != 4 || std::string_view{argv[2]} != "-o"))
     {
         REPORT_ERROR("Expected: compiler <source> [-o <output>]");
-        return Errors::eUndefParamRefer;
+        return Errors::kUndefParamRefer;
     }
 
     m_sourceFileName = argv[1];
     m_outputFileName = argc == 4 ? argv[3] : "out";
 
-    return Errors::eSuccess;
+    return Errors::kSuccess;
 }
 
 //————————————————————————————————————————————————————————————————————————————————
@@ -39,7 +39,7 @@ Errors ParserCtx::readSourceFile()
     if (!input)
     {
         REPORT_ERROR("Cannot open source file: " + m_sourceFileName);
-        return Errors::eOpenFileErr;
+        return Errors::kOpenFileErr;
     }
 
     //tellg() == tell cur pos
@@ -48,7 +48,7 @@ Errors ParserCtx::readSourceFile()
         !std::in_range<std::streamsize>(size))
     {
         REPORT_ERROR("Invalid source file size: " + m_sourceFileName);
-        return Errors::eInvalidSrcFileSize;
+        return Errors::kInvalidSrcFileSize;
     }
 
     const std::size_t fileSize = static_cast<std::size_t>(size);
@@ -58,15 +58,31 @@ Errors ParserCtx::readSourceFile()
     if (!input.seekg(0, std::ios::beg) || !input.read(source.data(), static_cast<std::streamsize>(size)))
     {
         REPORT_ERROR("Cannot read source file: " + m_sourceFileName);
-        return Errors::eReadSrcFileErr;
+        return Errors::kReadSrcFileErr;
     }
 
-    m_inputData     = std::move(source);
-    m_inputDataSize = fileSize;
+    m_inputData = std::move(source);
 
-    return Errors::eSuccess;
+    return Errors::kSuccess;
 }
 
 //————————————————————————————————————————————————————————————————————————————————
 
+Node ParserCtx::getNextToken()
+{
+    
+
+    if ()
 }
+
+}
+
+//————————————————————————————————————————————————————————————————————————————————
+
+//————————————————————————————————————————————————————————————————————————————————
+
+//————————————————————————————————————————————————————————————————————————————————
+
+//————————————————————————————————————————————————————————————————————————————————
+
+//--------------------------------------------------------------------------------
