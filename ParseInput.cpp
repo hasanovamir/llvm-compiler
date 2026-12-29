@@ -33,7 +33,6 @@ Errors ParserCtx::parseTerminalParameters(int argc, char* argv[])
 
 Errors ParserCtx::readSourceFile()
 {
-
     //open and move to EOF
     std::ifstream input(m_sourceFileName, std::ios::binary | std::ios::ate);
     if (!input)
@@ -68,11 +67,27 @@ Errors ParserCtx::readSourceFile()
 
 //————————————————————————————————————————————————————————————————————————————————
 
-Node ParserCtx::getNextToken()
+Token ParserCtx::getNextToken()
 {
-    
+    if (m_inputData.size() == 0)
+    {
+        return Token(TokenType::kEof, m_line, m_column);
+    }
 
-    if ()
+
+
+
+};
+
+void ParserCtx::skipTrivia()
+{
+    while (1)
+    {
+        char c = m_inputData[0];
+
+        if (isalpha(c) || isdigit(c)) return;
+        if ()
+    }
 }
 
 }

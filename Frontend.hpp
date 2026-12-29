@@ -8,6 +8,9 @@
 #include <stdexcept>
 #include <utility>
 #include <fstream>
+#include <cctype>
+
+#include "General.hpp"
 
 //--------------------------------------------------------------------------------
 
@@ -27,6 +30,20 @@ enum class Errors
 
 //==================================================
 
+struct Token
+{
+    TokenType    m_type;
+    std::string  m_Identifier;
+
+    int m_line;
+    int m_column;
+
+    Token(TokenType tp, int line, int column, std::string str = 0) :
+        m_type(tp), m_Identifier(str), m_line(line), m_column(column) {} 
+};
+
+//==================================================
+
 class ParserCtx
 {
 private:
@@ -37,11 +54,14 @@ private:
     std::string m_inputData;
 
     int m_line;
+    int m_column;
 
 public:
     
     Errors parseTerminalParameters(int argc, char* argv[]);
     Errors readSourceFile();
+    Token  getNextToken();
+    void   skipTrivia();
 };
 
 //==================================================
@@ -68,10 +88,6 @@ enum class TokenType {
 
 //==================================================
 
-struct Token
-{
-
-}
 
 }
 
